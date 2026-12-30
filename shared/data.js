@@ -193,8 +193,10 @@ window.NEST = {
       photos: ["shared/img/news-lee2024-toc.webp"], doi: "10.1021/acsami.3c18605" }
   ],
 
-  lectures: [
-  ],
+  board: {
+    posts: "https://raw.githubusercontent.com/nestlab-jbnu/nestlab-jbnu.github.io/posts/posts.json",
+    write: "https://github.com/nestlab-jbnu/nestlab-jbnu.github.io/issues/new"
+  },
 
 
   covers: [
@@ -203,9 +205,6 @@ window.NEST = {
   ],
 
   english: {
-    "강의자료": "Lecture notes",
-    "기출문제": "Past exams",
-    "과제": "Assignments",
     "전북대학교 공대 6호관 117호": "Room 117, Engineering Building 6, Jeonbuk National University",
     "차세대 반도체 소재": "Next-generation semiconductors",
     "2D 소재: WSe<sub>2</sub>, h-BN\n와이드밴드갭 소재: β-Ga<sub>2</sub>O<sub>3</sub>": "2D: WSe<sub>2</sub>, h-BN\nWide-bandgap: β-Ga<sub>2</sub>O<sub>3</sub>",
