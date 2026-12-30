@@ -193,12 +193,19 @@ window.NEST = {
       photos: ["shared/img/news-lee2024-toc.webp"], doi: "10.1021/acsami.3c18605" }
   ],
 
+  lectures: [
+  ],
+
+
   covers: [
     { img: "shared/img/cover-jmcc-2025.jpg", journal: "Journal of Materials Chemistry C", issue: "Vol. 13, No. 21 (2025)", doi: "10.1039/D5TC00129C" },
     { img: "shared/img/cover-jacsau-2024.jpg", journal: "JACS Au", issue: "Vol. 4, No. 3 (2024)", doi: "10.1021/jacsau.3c00765" }
   ],
 
   english: {
+    "강의자료": "Lecture notes",
+    "기출문제": "Past exams",
+    "과제": "Assignments",
     "전북대학교 공대 6호관 117호": "Room 117, Engineering Building 6, Jeonbuk National University",
     "차세대 반도체 소재": "Next-generation semiconductors",
     "2D 소재: WSe<sub>2</sub>, h-BN\n와이드밴드갭 소재: β-Ga<sub>2</sub>O<sub>3</sub>": "2D: WSe<sub>2</sub>, h-BN\nWide-bandgap: β-Ga<sub>2</sub>O<sub>3</sub>",

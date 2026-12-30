@@ -1,7 +1,7 @@
 
 (function () {
   var D = window.NEST, P = D.professor, S = D.site;
-  var MENU = [["", "HOME"], ["research", "RESEARCH"], ["members/professor", "MEMBERS"], ["news", "NEWS"], ["publications", "PUBLICATIONS"]];
+  var MENU = [["", "HOME"], ["research", "RESEARCH"], ["members/professor", "MEMBERS"], ["news", "NEWS"], ["publications", "PUBLICATIONS"], ["lecture", "LECTURE"]];
   var SUB = [["professor", "Professor"], ["students", "Students"], ["alumni", "Alumni"]];
   var FIG = { materials: ["a-research-materials", "a-research-materials-2"], devices: ["a-research-devices", "a-research-devices-2"], surfaces: ["a-research-surfaces", "a-research-surfaces-2"] };
   var SOURCE = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
@@ -139,6 +139,22 @@
   var head = function (word, to, more) { return '<div class="head"><h2>' + word + '</h2><a class="more" href="' + to + '">' + more + "</a></div>"; };
 
 
+
+  function lecture(c) {
+    var ok = function (x) { return /^(https?:\/\/|(\.\.\/)?shared\/)/.test(x.url || ""); };
+    var files = (c.files || []).filter(ok), videos = (c.videos || []).filter(ok);
+    var kinds = files.map(function (f) { return f.kind; }).filter(function (k, i, a) { return a.indexOf(k) === i; });
+    return '<section class="course"><header><p class="when">' + L(c.term) + "</p><h2>" + esc(two(c.title)) + "</h2>" + (two(c.text) ? "<p>" + esc(two(c.text)) + "</p>" : "") + "</header>" +
+      kinds.map(function (k) {
+        return "<h3>" + L(k) + '</h3><ul class="files">' + files.filter(function (f) { return f.kind === k; }).map(function (f) { return "<li>" + out(bare(f.url), esc(f.name)) + "</li>"; }).join("") + "</ul>";
+      }).join("") +
+      (videos.length ? "<h3>" + T("온라인 강의", "Video lectures") + '</h3><ul class="videos">' + videos.map(function (v) {
+        var id = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|live\/|shorts\/))([\w-]{11})/.exec(v.url);
+        return "<li>" + (id ? '<iframe src="https://www.youtube-nocookie.com/embed/' + id[1] + '" title="' + bare(v.name) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>' : "") + out(bare(v.url), esc(v.name)) + "</li>";
+      }).join("") + "</ul>" : "") +
+      (files.length || videos.length ? "" : "<p>" + soon() + "</p>") + "</section>";
+  }
+
   var page = {
     home: function () {
       return '<section class="hero"><div class="hero-text"><div><h1>NEST Lab</h1><p class="hero-full" lang="en">' + fullName() + '</p></div><div>' + T('<p class="hero-ko">' + D.lab.ko + "</p>", "") + '<p class="hero-line">' + L(D.intro.line) + "</p></div></div>" +
@@ -205,6 +221,10 @@
         years.map(function (y) {
           return '<section class="pub-year" data-group="' + y + '"><h2>' + y + "</h2><ol>" + pubs.filter(function (p) { return p.year === y; }).map(pub).join("") + "</ol></section>";
         }).join("") + "</div>";
+    },
+    lecture: function () {
+      var all = D.lectures || [];
+      return '<div class="wrap sub"><h1>' + T("강의", "Lecture") + "</h1>" + (all.length ? all.map(lecture).join("") : "<p>" + soon() + "</p>") + "</div>";
     }
   };
 
