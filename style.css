@@ -304,11 +304,15 @@ button.more:disabled { opacity: .5; }
 
 
 @media (max-width: 760px) {
-  .steps { grid-template-columns: 1fr 1fr; gap: 20px 2px; }
-  .steps li:last-child { grid-column: 1 / -1; }
-  .steps li:last-child .step-art { aspect-ratio: 1 / 1; }
-  .steps h2 { font-size: 16px; padding: 0 12px 2px; }
-  .steps p { font-size: 14px; padding: 0 12px; }
+
+  .steps { gap: 0 2px; padding-bottom: 16px; counter-reset: step; }
+  .steps li { display: contents; }
+  .step-art { grid-row: 1; position: relative; margin: 0; counter-increment: step; }
+  .step-art::after { content: counter(step); position: absolute; left: 5px; top: 3px; font-size: 13px; font-weight: 600; line-height: 1.4; }
+  .steps h2, .steps p { grid-column: 1 / -1; }
+  .steps h2 { font-size: 17px; margin: 14px 0 0; padding: 0 20px 0 42px; text-indent: -22px; }
+  .steps h2::before { content: counter(step); display: inline-block; width: 22px; text-indent: 0; color: var(--link); }
+  .steps p { font-size: 15px; padding: 0 20px 0 42px; }
   .ef { grid-template-columns: minmax(0, 1fr); }
   .ebar { top: 92px; }
   .univ .wrap { min-height: 52px; gap: 4px 10px; flex-wrap: wrap; padding: 4px 0; }
@@ -360,7 +364,8 @@ button.more:disabled { opacity: .5; }
   .hero-ko { font-size: 19px; margin-top: 12px; }
   .hero-line { font-size: 18px; }
   .hero-fig, .field { width: 100%; }
-  .intro { font-size: 17px; margin-bottom: 32px; }
+  .intro { font-size: 17px; margin-bottom: 0; }
+  .head h2 { margin-bottom: 0; }
   .fields { gap: 24px; }
   .field h2 { font-size: 22px; }
   .more { justify-content: center; }
@@ -373,7 +378,7 @@ button.more:disabled { opacity: .5; }
   .foot { padding: 48px 0 28px; }
   .foot-name { margin-top: 20px; }
   .foot-note { margin-top: 24px; }
-  .sub { padding: 8px 0 56px; }
+  .sub { padding: 20px 0 56px; }
   .sub h1 { font-size: 28px; }
   .lead { font-size: 18px; }
 
@@ -388,3 +393,5 @@ button.more:disabled { opacity: .5; }
   .pairs > div { grid-template-columns: 110px minmax(0, 1fr); }
   .field h2 { padding: 16px 16px 8px; }
 }
+
+@media (max-width: 385px) { .bar nav { font-size: 12px; gap: 0 2px; flex-wrap: nowrap; } }

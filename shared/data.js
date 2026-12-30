@@ -134,7 +134,7 @@ window.NEST = {
     { img: "step-1", title: "차세대 반도체 소재", text: "2D 소재: WSe<sub>2</sub>, h-BN\n와이드밴드갭 소재: β-Ga<sub>2</sub>O<sub>3</sub>" },
     { img: "step-2", title: "웨이퍼 노광", text: "빛으로 웨이퍼에 회로 모양을 옮깁니다." },
     { img: "step-3", title: "플라즈마 식각", text: "플라즈마로 필요한 부분만 깎아 냅니다." },
-    { img: "step-4", title: "소자와 특성 평가", text: "트랜지스터를 만들고 전기적 특성과 표면을 분석합니다." },
+    { img: "step-4", title: "소자와 특성 평가", text: "전자소자를 만들고 전기적 특성과 표면을 분석합니다." },
     { img: "step-5", title: "첨단 반도체 공정의 다양한 소재 응용", text: "바이오, 고분자 등 여러 소재에 반도체 공정을 응용합니다." }
   ],
 
@@ -207,7 +207,7 @@ window.NEST = {
     "플라즈마 식각": "Plasma etching",
     "플라즈마로 필요한 부분만 깎아 냅니다.": "Plasma removes material only where it is needed.",
     "소자와 특성 평가": "Devices and characterization",
-    "트랜지스터를 만들고 전기적 특성과 표면을 분석합니다.": "We build transistors and analyze their electrical and surface properties.",
+    "전자소자를 만들고 전기적 특성과 표면을 분석합니다.": "We build electronic devices and analyze their electrical and surface properties.",
     "첨단 반도체 공정의 다양한 소재 응용": "Advanced semiconductor processes for diverse materials",
     "바이오, 고분자 등 여러 소재에 반도체 공정을 응용합니다.": "We apply semiconductor processes to biological, polymer, and other materials.",
     "차세대 반도체 소재를 발굴하고, DRAM과 논리 소자의 고집적화에 필요한 공정과 소자 구조를 개발합니다.": "We explore next-generation semiconductor materials and develop the processes and device structures needed to scale DRAM and logic devices.",
