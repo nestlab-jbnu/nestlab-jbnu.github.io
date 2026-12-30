@@ -150,14 +150,8 @@
   function board() {
     var write = '<p class="write">' + out(D.board.write, T("글쓰기 (관리자)", "Write (staff only)"), "more") + "</p>";
     return '<div class="wrap sub"><h1>' + T("강의", "Lecture") + "</h1>" + (posts.length ? '<ul class="board">' + posts.map(function (p, i) {
-      return '<li><a href="#/lecture/' + p.no + '"><span class="no">' + (posts.length - i) + "</span><b>" + (p.tag ? '<span class="tag">' + esc(p.tag) + "</span> " : "") + esc(p.title) + ((p.comments || []).length ? ' <span class="tag">[' + p.comments.length + "]</span>" : "") + '</b><span class="when">' + day(p) + "</span></a></li>";
+      return '<li><a href="#/lecture/' + p.no + '"><span class="no">' + (posts.length - i) + "</span><b>" + (p.tag ? '<span class="tag">' + esc(p.tag) + "</span> " : "") + esc(p.title) + '</b><span class="when">' + day(p) + "</span></a></li>";
     }).join("") + "</ul>" : '<p class="empty">' + T("아직 올라온 글이 없습니다.", "No posts yet.") + "</p>") + write + "</div>";
-  }
-  function comments(p) {
-    var all = p.comments || [];
-    return '<section class="comments"><h2>' + T("댓글", "Comments") + ' <span class="num">' + all.length + "</span></h2>" + (all.length ? "<ul>" + all.map(function (c) {
-      return "<li><p><b>" + esc(c.by) + "</b>" + (c.staff ? ' <span class="tag">' + T("연구실", "Staff") + "</span>" : "") + ' <span class="when">' + day(c) + '</span></p><div class="post-body">' + c.html + "</div></li>";
-    }).join("") + "</ul>" : "") + '<p class="write">' + out(D.board.write.replace("new", p.no) + "#new_comment_field", T("댓글 쓰기 (깃허브 로그인)", "Comment (GitHub login)"), "more") + "</p></section>";
   }
   function post(no) {
     var at = posts.map(function (p) { return String(p.no); }).indexOf(no), p = posts[at];
@@ -165,7 +159,7 @@
     var body = p.html.replace(/<p[^>]*>\s*<a[^>]*href="(https:\/\/(?:youtu\.be\/|(?:www\.)?youtube\.com\/(?:watch\?(?:[^"]*?(?:&amp;|&))?v=|live\/|shorts\/))([\w-]{11})[^"]*)"[^>]*>[^<]*<\/a>\s*<\/p>/g,
       '<iframe src="https://www.youtube-nocookie.com/embed/$2" title="YouTube" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>');
     var side = function (y, cls, label) { return y ? '<a class="' + cls + '" href="#/lecture/' + y.no + '"><span>' + label + "</span>" + esc(y.title) + "</a>" : ""; };
-    return '<div class="wrap sub"><p class="back"><a href="#/lecture">← ' + T("글 목록", "All posts") + '</a></p><article class="post"><header><h1>' + esc(p.title) + '</h1><p class="when">' + day(p) + (p.tag ? " · " + esc(p.tag) : "") + '</p></header><div class="post-body">' + body + "</div></article>" + comments(p) +
+    return '<div class="wrap sub"><p class="back"><a href="#/lecture">← ' + T("글 목록", "All posts") + '</a></p><article class="post"><header><h1>' + esc(p.title) + '</h1><p class="when">' + day(p) + (p.tag ? " · " + esc(p.tag) : "") + '</p></header><div class="post-body">' + body + "</div></article>" +
       '<nav class="beside" aria-label="' + T("다른 글", "Other posts") + '">' + side(posts[at + 1], "older", "← " + T("이전 글", "Older")) + side(posts[at - 1], "newer", T("다음 글", "Newer") + " →") + "</nav></div>";
   }
 

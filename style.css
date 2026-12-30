@@ -313,13 +313,6 @@ button.more:disabled { opacity: .5; }
 .post-body td, .post-body th { border: 1px solid var(--line); padding: 6px 12px; }
 .post-body pre { overflow-x: auto; background: var(--bg); padding: 12px 16px; }
 
-.comments { margin-bottom: 40px; }
-.comments h2 { font-size: 20px; margin-bottom: 12px; }
-.comments li { background: #fff; border-top: 1px solid var(--line); padding: 14px 24px; }
-.comments li:last-child { border-bottom: 1px solid var(--line); }
-.comments .when { display: inline; }
-.comments .post-body { min-height: 0; padding: 4px 0 0; }
-
 
 @media (max-width: 1000px) {
   .prof-grid { grid-template-columns: 220px minmax(0, 1fr); gap: 40px; }
